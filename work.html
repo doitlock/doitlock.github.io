@@ -279,29 +279,6 @@
       note: '이미지는 Higgsfield로 생성하고, Claude Code로 카드뉴스 레이아웃 원본을 만든 뒤 Figma에서 실무에 맞게 직접 수정했습니다. AI 이미지를 쓴 카드뉴스에는 표지에 "AI로 생성한 참고 이미지입니다"라고 밝혔습니다.',
     },
     {
-      id: 'clhome',
-      name: 'CL SKIN LAB 홈페이지',
-      summary: 'CL SKIN LAB은 페이패스가 함께 운영하는 화장품 브랜드입니다. 카페24로 브랜드 쇼핑몰을 구축했고, 지금은 상품 등록부터 배너 교체, 화면 수정까지 운영과 유지보수를 맡고 있습니다.',
-      tags: ['카페24', '운영·유지보수'],
-      meta: [
-        ['기간', '2026 — 진행 중'],
-        ['구분', '브랜드 쇼핑몰 구축 · 운영'],
-        ['소속', '페이패스'],
-        ['역할', '구축 · 운영 · 유지보수'],
-      ],
-      tech: ['Cafe24', 'HTML', 'CSS', 'Figma', 'Photoshop'],
-      url: 'https://clskinlab.com/',
-      shots: [
-        { src: '/assets/images/design/clhome/main.webp', title: '메인', desc: '메인 비주얼과 카테고리 영역' },
-        { src: '/assets/images/design/clhome/products.webp', title: '추천 상품', desc: '카테고리와 추천 상품 목록' },
-      ],
-      tasks: [
-        '카페24로 브랜드 쇼핑몰 구축',
-        '상품 등록과 상세 정보 관리',
-        '메인 배너 교체, 화면 수정과 유지보수',
-      ],
-    },
-    {
       id: 'starfive',
       name: '별다섯',
       summary: '별다섯은 Media Daily가 운영하는 리뷰 체험단 플랫폼입니다. 메인 배너와 카테고리 아이콘을 디자인하고, 아임웹으로 사이트를 만들었습니다. 접수부터 선정까지는 구글폼·시트와 Apps Script로 운영 흐름을 짰습니다.',
@@ -334,7 +311,7 @@
   function n(prefix, count) { return Array.from({ length: count }, (_, i) => `${prefix}-${String(i + 1).padStart(2, '0')}.webp`); }
 
   // 메인 Projects 순서와 같게, 그 뒤에 '그 밖의 작업' (안랩은 주소로만 열림)
-  const order = ['gcar', 'wvcross', 'sebang', 'ultranano', 'kmta', 'mediadaily', 'starfive'];
+  const order = ['ultranano', 'kmta', 'mediadaily', 'gcar', 'sebang', 'wvcross', 'starfive'];
 
   const pad = n => String(n).padStart(2, '0');
   const id = new URLSearchParams(location.search).get('id') || order[0];
