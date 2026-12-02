@@ -365,7 +365,6 @@ body.show-grid .layout-grid { display: grid; }
 .profile-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); }
 .ps-photo { position: relative; }
 .ps-photo .frame { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; }
-.ps-photo .frame img { filter: grayscale(1); }
 /* 포토샵 레이어 패널처럼 */
 .layers {
   margin-top: 16px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-size: 12px;
