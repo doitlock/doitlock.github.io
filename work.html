@@ -29,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.1.14/swiper-bundle.min.css">
 <link rel="stylesheet" href="./style.css">
 <link rel="stylesheet" href="./ide.css">
 </head>
@@ -66,12 +67,13 @@
   <span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 12V2M2.5 6.5L7 2l4.5 4.5"/></svg><br>TOP</span>
 </button>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.1.14/swiper-bundle.min.js"></script>
 <script>
   const works = [
     {
       id: 'gcar',
       name: '롯데렌터카 지카',
-      summary: '롯데렌터카의 카셰어링 서비스 지카 사이트를 새로 만든 프로젝트입니다. 퍼블리싱은 혼자 맡았고, 일정을 짜는 것부터 개발 환경에 들어가 직접 작업하는 것까지 했습니다.',
+      summary: '롯데렌터카의 카셰어링 서비스 ‘G car(지카)’ 공식 웹사이트 신규 구축 프로젝트입니다. 퍼블리싱을 단독으로 담당하며 일정 관리부터 개발 환경 세팅 및 구현까지 직접 진행했습니다.',
       tags: ['퍼블리싱 PL', '기여도 100%'],
       meta: [
         ['기간', '2025.11 — 2026.01'],
@@ -88,17 +90,17 @@
         { pair: '/assets/video/gcar-magazine', title: '매거진', link: 'https://www.greencar-gcar.co.kr/magazine' },
       ],
       tasks: [
-        '반응형 전 페이지 마크업',
-        '퍼블리싱 일정 산정, 작업 범위 관리',
-        '공통 컴포넌트·어드민 페이지 퍼블리싱',
-        'UI 인터랙션 구현, 퍼블리싱 구조 설계',
-        '개발 환경 안에서 직접 작업하며 개발자와 협업',
+        '전 페이지 반응형 웹 마크업 구축',
+        '퍼블리싱 일정 산정 및 작업 범위(WBS) 관리',
+        '공통 컴포넌트 및 어드민 페이지 퍼블리싱',
+        '퍼블리싱 아키텍처 설계 및 UI 인터랙션 구현',
+        '개발 환경 내 직접 코드 작업 및 백엔드·프론트엔드 개발자 협업',
       ],
     },
     {
       id: 'wvcross',
       name: '월드비전 크로스',
-      summary: 'Vue.js로 만든 사이트의 퍼블리싱을 혼자 맡았습니다. 일정이 촉박한 프로젝트였지만, 일정을 지키기 위해 끝까지 책임지고 마무리했습니다.',
+      summary: 'Vue.js 환경에서 사이트 퍼블리싱을 단독 수행했으며, 타이트한 일정에도 차질 없이 마감해 프로젝트를 완수했습니다.',
       tags: ['퍼블리싱 단독'],
       meta: [
         ['기간', '2025.03 — 2025.05'],
@@ -116,17 +118,17 @@
         { pair: '/assets/video/wv-form', title: '기도제목 등록 폼', link: 'https://wvcross.or.kr/prayer/prayForm' },
       ],
       tasks: [
-        '퍼블리싱 일정 산정, 작업 범위 관리',
-        '공통 컴포넌트, 어드민 페이지, 가이드 페이지 구축',
-        'UI 인터랙션 구현, 퍼블리싱 구조 설계',
-        'Vue.js 개발 환경 안에서 직접 작업',
+        '퍼블리싱 일정 수립 및 작업 범위(WBS) 관리',
+        '공통 UI 컴포넌트·어드민·스타일 가이드 구축',
+        '마크업 아키텍처 설계 및 UI 인터랙션 구현',
+        'Vue.js 기반 개발 환경 직접 작업 및 컴포넌트 구현',
       ],
-      note: '일정이 촉박해서 공통 컴포넌트부터 만들고 페이지를 붙여 나갔습니다. 그 뒤로는 다른 프로젝트도 이 순서로 작업합니다.',
+      note: '일정 압박이 큰 상황에서 공통 UI 컴포넌트를 선행 제작해 페이지 제작 속도를 높였고, 이후 프로젝트에도 이 순서를 그대로 적용해 작업 효율을 끌어올렸습니다.',
     },
     {
       id: 'sebang',
       name: '세방그룹',
-      summary: '다른 프로젝트와 동시에 진행된 구축입니다. 퍼블리셔 3명 중 PL을 맡아 일정을 조율하면서 화면도 함께 만들었습니다.',
+      summary: '여러 프로젝트가 동시에 돌아가는 환경에서 퍼블리싱 PL을 맡아, 팀원 2명과 일정을 조율하고 주요 페이지 코딩까지 직접 진행했습니다.',
       tags: ['퍼블리싱 PL', 'JSON 데이터 바인딩'],
       meta: [
         ['기간', '2024.10 — 2025.04'],
@@ -142,10 +144,10 @@
         { pair: '/assets/video/sebang-jobs', title: '직무소개', link: 'https://www.sebanggroup.com/client/ko/recruit/jobIntroduction', desc: '직무 내용을 JSON으로 직접 정리하고, URL 파라미터로 데이터를 불러와 상세 템플릿 하나로 모든 직무 페이지를 그리도록 만들었습니다. 별도 API 없이 개발·유지보수 공수를 줄였습니다.' },
       ],
       tasks: [
-        '반응형 마크업, 공통 컴포넌트 개발',
-        '인터랙션 구현',
-        '직무소개: URL 파라미터로 JSON 데이터를 바인딩해, 상세 템플릿 하나로 여러 직무 페이지를 그리도록 구현 (별도 API 없이 개발·유지보수 공수 절감)',
-        '일정 변경과 수정 요청 대응',
+        '반응형 웹 마크업 및 공통 컴포넌트 구축',
+        '화면 전환 및 스크롤 기반 UI 인터랙션 구현',
+        'URL 파라미터 기반 JSON 데이터 바인딩으로 단일 직무 상세 템플릿 구현 (API 없이 유지보수 공수 절감)',
+        '프로젝트 일정 변동 및 디자인·기획 수정 요청 대응',
       ],
     },
     {
@@ -175,31 +177,106 @@
 
     /* ---------- 콘텐츠 디자인 ---------- */
     {
+      id: 'ultranano',
+      name: '울트라 나노 스포츠 크림',
+      summary: 'CL SKIN LAB의 스포츠 바디 크림 런칭 프로젝트로, 패키지 및 상세페이지 디자인부터 카페24 기반 자사몰 구축, 전용 도메인 연결까지 전 과정을 진행했습니다. 또한 화장품법 광고·표기 기준에 맞춰 제품 카피와 필수 표시 사항을 전수 검수했습니다.',
+      tags: ['상세페이지', '패키지', '쇼핑몰 구축'],
+      meta: [
+        ['기간', '2026.10 — 진행 중'],
+        ['구분', '신제품 런칭 · 상세페이지 · 패키지 · 단독 쇼핑몰'],
+        ['소속', '페이패스'],
+        ['역할', '마케팅 기획 · 디자인 · 쇼핑몰 구축'],
+      ],
+      tech: ['Figma', 'Photoshop', 'Illustrator', 'Cafe24', 'HTML', 'CSS', 'Higgsfield', 'Claude Code'],
+      url: 'https://ulnac.com/',
+      urlLabel: '쇼핑몰 바로가기',
+      shots: [
+        { srcs: n('/assets/images/design/ultranano/banner-pc', 3), cols: 1, title: '메인 배너 · PC', desc: '홈페이지 메인 비주얼 (1920×600) · 메인 배너 (1230×500)', link: 'https://ulnac.com/' },
+        { srcs: n('/assets/images/design/ultranano/banner-mo', 3), cols: 3, row: true, title: '메인 배너 · Mobile', desc: '모바일 메인 비주얼 (720×767) · 메인 배너 (720×500)' },
+        { screens: '/assets/images/design/ultranano/story', title: 'OUR STORY 페이지', desc: '브랜드 소개 페이지 · 성분, 기술, 텍스처, 품질 순서로 구성 · 프레임 안에서 스크롤해서 볼 수 있습니다', link: 'https://ulnac.com/shopinfo/company.html' },
+        { tall: n('/assets/images/design/ultranano/detail', 11), title: '상세페이지', desc: '제품 소개부터 성분, 사용법, FAQ까지 · 프레임 안에서 스크롤해서 볼 수 있습니다' },
+        { srcs: n('/assets/images/design/ultranano/thumbnail', 6), cols: 3, title: '상품 썸네일', desc: '판매 채널용 썸네일' },
+        { srcs: n('/assets/images/design/ultranano/package', 2), cols: 2, title: '패키지', desc: '단상자 · 용기 칼선 디자인 · 주황(PANTONE 165 C)과 블랙' },
+        { srcs: n('/assets/images/design/ultranano/ai-w', 4), cols: 2, title: 'AI 연출컷 · 가로형', desc: '홈페이지·배너용 제품 연출컷 · 운동 장면과 스튜디오 컷의 톤을 맞췄습니다' },
+        { srcs: n('/assets/images/design/ultranano/ai-s', 6), cols: 3, title: 'AI 연출컷 · 정사각형', desc: 'SNS용 라이프스타일 연출컷 · 운동, 일상 속 사용 장면' },
+        { srcs: n('/assets/images/design/ultranano/ai-t', 8), cols: 4, title: 'AI 연출컷 · 세로형', desc: '상세페이지·SNS용 세로 연출컷' },
+      ],
+      tasks: [
+        '상세페이지 기획·디자인(GIF 포함) 및 제품 썸네일 제작',
+        '화장품법 광고 표현 기준에 따른 카피·수치 표기 점검',
+        '제품 단상자·용기 패키지 디자인 및 인쇄 칼선 작업',
+        '카페24 멀티쇼핑몰 기반 구축 및 도메인·검색엔진(SEO) 초기 세팅',
+        '헤더·결제 영역·상세 탭 등 쇼핑몰 스킨 CSS·스크립트 커스터마이징',
+        '생성형 AI 기반 제품 연출컷 제작 및 비주얼 보정',
+      ],
+      note: '연출컷은 Higgsfield로 생성하고, Claude Code로 상세페이지 레이아웃 초안을 잡은 뒤 Figma에서 실무 기준에 맞게 디테일을 다듬었습니다. 초상권 이슈를 피하기 위해 인물은 얼굴이 노출되지 않도록 연출했으며, 상세페이지 내 \'연출 이미지\' 주석을 명시해 표시 기준을 준수했습니다.',
+    },
+    {
       id: 'kmta',
       name: '대한무에타이협회',
-      summary: '협회 SNS를 운영하면서, 아직 오픈 전인 홈페이지를 처음부터 만들고 있습니다. 화면설계서와 디자인 시스템을 직접 만들고, 빌더 플랫폼에 들어갈 코드 위젯을 코딩했습니다.',
-      tags: ['SNS 운영', '홈페이지 구축 중'],
+      summary: '협회 웹사이트의 화면설계서와 디자인 시스템을 직접 설계해 신규 오픈했으며, 공식 인스타그램 계정 운영까지 병행하고 있습니다. 아임웹의 기본 위젯에 코드 위젯을 접목해 디자인 시스템에 맞춘 커스텀 UI와 기능을 구현했습니다.',
+      tags: ['홈페이지 구축', 'SNS 운영'],
       meta: [
         ['기간', '2026.11 — 진행 중'],
-        ['구분', 'SNS 운영 · 홈페이지 신규 구축 (오픈 전)'],
+        ['구분', '홈페이지 신규 구축 · SNS 운영'],
         ['소속', '페이패스'],
         ['역할', '기획 · 디자인 · 퍼블리싱 · 콘텐츠 제작'],
       ],
-      tech: ['Figma', 'Photoshop', 'HTML', 'CSS', 'Imweb', 'PowerPoint', 'AI 이미지'],
-      url: 'https://www.instagram.com/kmta.korea/',
-      urlLabel: '인스타그램 보기',
+      tech: ['Figma', 'Photoshop', 'HTML', 'CSS', 'Imweb', 'PowerPoint', 'Higgsfield', 'Claude Code'],
+      url: 'https://kmta.ai.kr/',
+      urlLabel: '홈페이지 바로가기',
+      links: ['https://www.instagram.com/kmta.korea/'],
       shots: [
-        { srcs: n('/assets/images/design/kmta/youth', 7), cols: 4, title: '카드뉴스 · 세계는 유소년을 어떻게 키울까', desc: '해외 유소년 대회 사례를 7장으로 정리한 정보형 카드뉴스' },
-        { srcs: n('/assets/images/design/kmta/world', 5), cols: 4, title: '카드뉴스 · 세계무대 유망주들', desc: '국가대표 유소년 선수단 응원 카드뉴스' },
+        { screens: '/assets/images/design/kmta/home', title: '홈페이지', desc: '아임웹으로 구축 · 레드·블루·차콜 컬러 시스템', link: 'https://kmta.ai.kr/' },
+        { srcs: n('/assets/images/design/kmta/share', 5), cols: 5, title: '링크 공유 이미지', desc: '메뉴별 링크 공유(OG) 이미지', row: true },
+        { srcs: n('/assets/images/design/kmta/youth', 7), cols: 4, slider: true, title: 'SNS · 세계는 유소년을 어떻게 키울까', desc: '해외 유소년 대회 사례를 정리한 정보형 카드뉴스'},
+        { srcs: n('/assets/images/design/kmta/world', 5), cols: 4, slider: true, title: 'SNS · 세계무대 유망주들', desc: '국가대표 유소년 선수단 응원 카드뉴스' },
+        { srcs: n('/assets/images/design/kmta/ai', 9), cols: 3, title: 'AI 연출컷', desc: '홈페이지·카드뉴스용 AI 연출컷 · 현대적인 시설과 액티브한 스포츠 화보 톤' },
       ],
       tasks: [
-        '화면설계서 작성 (v0.1 — v0.3)',
-        '디자인 시스템 문서 정리 (색, 타이포, 컴포넌트)',
-        '메인 화면 시안 디자인',
-        '빌더 플랫폼용 코드 위젯 9종 코딩 (인사말, 연혁, 조직도, 참가신청, 후원 문의 등)',
-        '협회 인스타그램 운영, 카드뉴스 기획·디자인',
+        '화면설계서 작성 (v0.1 — v0.3 단계별 고도화)',
+        '디자인 시스템 가이드 정리 (컬러·타이포그래피·컴포넌트)',
+        '아임웹 기반 협회 홈페이지 디자인·구축 및 오픈',
+        '커스텀 코드 위젯 구현 (인사말·연혁·조직도·참가신청·도장 안내 등)',
+        '구글 서치콘솔·네이버 서치어드바이저 검색 등록 및 세팅',
+        '협회 공식 인스타그램 채널 운영 및 카드뉴스 기획·디자인',
       ],
-      note: '사진은 협회에서 받은 이미지와 AI로 만든 이미지를 함께 썼고, 보정 기준을 정해 톤을 직접 맞췄습니다.',
+      note: '협회 원본 이미지와 Higgsfield 생성 소스를 병행해 콘텐츠를 구성하고, Claude Code 레이아웃 초안을 바탕으로 Figma에서 세부 구도와 요소를 수정했습니다. 자체 보정 기준에 따라 색감과 명암 톤을 통일해 전체 결과물의 완성도를 높였습니다.',
+    },
+    {
+      id: 'mediadaily',
+      name: 'Media Daily',
+      summary: 'Media Daily 공식 웹사이트의 운영·유지보수와 인스타그램 채널 관리를 전담하고 있습니다. 뷰티·경제·문화 등 다양한 분야의 기사를 카드뉴스로 기획해 AI 이미지 생성과 Figma·Photoshop 편집을 거쳐 발행하며, 반복되는 제작 공정은 Claude Code로 자동화해 작업 시간을 단축했습니다.',
+      tags: ['카드뉴스', '홈페이지 유지보수'],
+      meta: [
+        ['기간', '2026.07 — 진행 중'],
+        ['구분', 'SNS 카드뉴스 제작·업로드 · 홈페이지 UI 유지보수'],
+        ['소속', '페이패스'],
+        ['담당', '카드뉴스 레이아웃 디자인 · 제작'],
+      ],
+      tech: ['Figma', 'Photoshop', 'Imweb', 'Higgsfield', 'Claude Code'],
+      url: 'https://mediadaily.news/',
+      links: ['https://www.instagram.com/mediadaily2026/'],
+      shots: [
+        { screens: '/assets/images/design/mediadaily/home', title: '홈페이지', desc: '아임웹으로 제작한 뉴스 사이트 · UI 유지보수', link: 'https://mediadaily.news/' },
+        { srcs: pick('/assets/images/design/mediadaily/banner', [4, 3, 2, 1]), cols: 4, title: '메인 배너', row: true },
+        { srcs: n('/assets/images/design/mediadaily/typo-a', 6), cols: 3, slider: true, title: 'SNS · 사진 + 타이포 중심형 · 뷰티', desc: '실사 배경 위 핵심 수치·헤드라인 강조 배치로 피드 스크롤 중 즉각적인 주제 인지 유도' },
+        { srcs: n('/assets/images/design/mediadaily/typo-c', 6), cols: 3, slider: true, title: 'SNS · 사진 + 타이포 중심형 · 경제', desc: '동일 레이아웃에 다크 배경·수치 강조를 더해 경제 기사의 무게감 강화 및 시리즈 통일감 유지' },
+        { srcs: n('/assets/images/design/mediadaily/mix-c', 6), cols: 3, slider: true, title: 'SNS · 일러스트 + 사진 혼합형', desc: '사진과 일러스트 요소 결합으로 딱딱한 유통 정보의 친근한 전달', row: true },
+        { srcs: n('/assets/images/design/mediadaily/illust', 5), cols: 5, slider: true, title: 'SNS · 일러스트형', desc: '라인 일러스트·그래프 중심 구성으로 수치 위주 기사의 흐름을 쉽게 시각화', row: true },
+        { srcs: n('/assets/images/design/mediadaily/photo', 6), cols: 3, slider: true, title: 'SNS · 포토형', desc: '대형 사진 중심, 텍스트 최소화로 시장 분위기를 우선 전달', row: true },
+        { srcs: n('/assets/images/design/mediadaily/climate', 6), cols: 3, slider: true, title: 'SNS · 다크 포토형', desc: '다크 톤과 고대비 타이포로 기후·보험 이슈의 긴장감 표현', row: true },
+        { srcs: n('/assets/images/design/mediadaily/ai', 8), cols: 4, title: 'AI 연출컷 · 세로형', desc: '사진이 없는 기사용으로 만든 AI 이미지 · 카드뉴스 배경으로 사용' },
+      ],
+      tasks: [
+        '아임웹 기반 웹사이트 UI 개편·유지보수 및 배너 제작',
+        '기사 맥락을 분석해 최적화된 레이아웃 템플릿으로 카드뉴스 제작',
+        '기사 분야별 카드뉴스 스타일 차별화 (사진+타이포, 일러스트, 포토형 등)',
+        '사진 소스가 없는 기사는 AI 참고 이미지 생성 및 톤 보정',
+        'Claude Code로 반복 공정을 자동화해 제작 소요 시간 단축',
+        '인스타그램 콘텐츠 업로드 및 공식 채널 운영',
+      ],
+      note: '이미지는 Higgsfield로 생성하고, Claude Code로 카드뉴스 레이아웃 원본을 만든 뒤 Figma에서 실무에 맞게 직접 수정했습니다. AI 이미지를 쓴 카드뉴스에는 표지에 "AI로 생성한 참고 이미지입니다"라고 밝혔습니다.',
     },
     {
       id: 'clhome',
@@ -225,36 +302,39 @@
       ],
     },
     {
-      id: 'mediadaily',
-      name: 'Media Daily',
-      summary: 'Media Daily의 공식 웹사이트 운영 및 유지보수와 인스타그램 SNS 운영을 맡고 있습니다. 뷰티, 경제, 문화 등 여러 분야의 기사를 카드뉴스로 기획하고, AI로 이미지를 만든 뒤 Figma에서 편집해 업로드합니다. 반복되는 작업은 Claude Code로 자동화해 제작 시간을 줄였습니다.',
-      tags: ['카드뉴스', '홈페이지 유지보수'],
+      id: 'starfive',
+      name: '별다섯',
+      summary: '별다섯은 Media Daily가 운영하는 리뷰 체험단 플랫폼입니다. 메인 배너와 카테고리 아이콘을 디자인하고, 아임웹으로 사이트를 만들었습니다. 접수부터 선정까지는 구글폼·시트와 Apps Script로 운영 흐름을 짰습니다.',
+      tags: ['아임웹 구축', '배너·아이콘'],
       meta: [
-        ['기간', '2026.07 — 진행 중'],
-        ['구분', 'SNS 카드뉴스 제작·업로드 · 홈페이지 UI 유지보수'],
+        ['기간', '2026.08 — 진행 중'],
+        ['구분', '체험단 플랫폼 · 사이트 구축 · 디자인'],
         ['소속', '페이패스'],
-        ['담당', '카드뉴스 레이아웃 디자인 · 제작'],
+        ['역할', '디자인 · 사이트 구축 · 운영 기획'],
       ],
-      tech: ['Figma', 'Photoshop', 'Imweb', 'AI 이미지', 'Claude Code'],
-      url: 'https://mediadaily.news/',
+      tech: ['Imweb', 'Figma', 'Photoshop', 'Illustrator', 'Google Forms', 'Apps Script', 'Higgsfield'],
+      url: 'https://starfive.kr/',
       shots: [
-        { srcs: n('/assets/images/design/mediadaily/pink', 6), cols: 3, title: '같은 골목, 핑크 매장 두 곳', desc: '직접 디자인한 레이아웃 · 뷰티' },
-        { srcs: n('/assets/images/design/mediadaily/export', 6), cols: 3, title: 'K-뷰티 수출 내년에 27% 더', desc: '직접 디자인한 레이아웃 · 경제' },
+        { screens: '/assets/images/design/starfive/home', title: '홈페이지', desc: '아임웹으로 구축 · 체험단 목록, 이용방법, 카테고리', link: 'https://starfive.kr/' },
+        { srcs: n('/assets/images/design/starfive/banner', 3), cols: 3, title: '메인 배너', desc: '메인 상단 카드 배너 · 홈페이지에 보이는 그대로' },
+        { srcs: n('/assets/images/design/starfive/icon', 11), cols: 6, title: 'AI 연출컷 · 카테고리 아이콘', desc: 'AI로 만든 3D 카테고리 아이콘 · 맛집, 식품, 뷰티, 여행, 생활 등' },
       ],
       tasks: [
-        '아임웹 홈페이지 UI 변경·유지보수',
-        '기사 내용을 분석해 알맞은 레이아웃 템플릿으로 카드뉴스 제작',
-        '사진이 없는 기사는 AI로 참고 이미지를 만들고 보정',
-        'Claude Code로 반복 작업을 자동화해 작업 시간 단축',
-        '인스타그램 업로드와 채널 운영',
+        '메인 비주얼 배너 및 카테고리 아이콘 그래픽 제작',
+        '아임웹 기반 반응형 플랫폼 UI 구성 및 사이트 구축',
+        '체험단 모집 상세페이지 HTML 커스텀 템플릿 제작 (방문형·배송형)',
+        'Google Forms·Sheets·Apps Script 연동으로 신청 접수부터 선정까지 운영 프로세스 구축',
+        '실무자용 사이트 관리 및 체험단 운영 가이드 문서 작성',
       ],
-      note: 'AI로 만든 이미지를 쓴 카드뉴스에는 표지에 "AI로 생성한 참고 이미지입니다"라고 밝혔습니다.',
+      note: '카테고리 아이콘은 AI로 기본 시안을 생성한 뒤, Figma와 Photoshop에서 규격과 컬러 톤을 맞춰 실무 기준에 맞게 다듬었습니다.',
     },
   ];
+  // 번호를 골라서 묶을 때 (가로형·세로형 나누기)
+  function pick(prefix, nums) { return nums.map(i => `${prefix}-${String(i).padStart(2, '0')}.webp`); }
   function n(prefix, count) { return Array.from({ length: count }, (_, i) => `${prefix}-${String(i + 1).padStart(2, '0')}.webp`); }
 
-  // 메인 Projects 순서와 같게 (세방그룹은 주소로만 열림)
-  const order = ['gcar', 'wvcross', 'sebang', 'kmta', 'clhome', 'mediadaily'];
+  // 메인 Projects 순서와 같게, 그 뒤에 '그 밖의 작업' (안랩은 주소로만 열림)
+  const order = ['gcar', 'wvcross', 'sebang', 'ultranano', 'kmta', 'mediadaily', 'starfive'];
 
   const pad = n => String(n).padStart(2, '0');
   const id = new URLSearchParams(location.search).get('id') || order[0];
@@ -274,16 +354,35 @@
   const frameIcon = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 0v12M9 0v12M0 3h12M0 9h12"/></svg>';
 
   // 작업 화면: 한 장(src) · 여러 장 묶음(srcs) · 세로로 긴 이미지(tall, 프레임 안 스크롤)
+  // 공통 화살표 아이콘 (assets/images/common/arrow_forward.svg 와 같은 모양)
+  const arrowIcon = '<svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg>';
   const shot = s => {
     let body, cls = '', size = s.size || '';
-    if (s.srcs) {
+    if (s.slider) {
+      // 카드뉴스: 나열하지 않고 슬라이드로 (자동 재생 없음)
+      cls = ' f-slides';
+      body = (s.sets || [s.srcs]).map((list, k) => `
+        <div class="f-slider">
+          <div class="swiper"><div class="swiper-wrapper">${list.map((src, i) => `<div class="swiper-slide"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${s.title}${s.sets ? ` ${k + 1}세트` : ''} ${i + 1}" loading="lazy"></a></div>`).join('')}</div></div>
+          <div class="f-ctrl arrows"><button type="button" class="prev" aria-label="이전 카드">${arrowIcon}</button><button type="button" class="next" aria-label="다음 카드">${arrowIcon}</button></div>
+        </div>`).join('');
+    } else if (s.srcs) {
       cls = ' f-grid' + (s.strips ? ' f-strips' : '');
-      size = size || `${s.srcs.length}장`;
       body = s.srcs.map((src, i) => `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${s.title} ${i + 1}" loading="lazy"></a>`).join('');
+    } else if (s.sets) {
+      // 여러 세트: 한 줄에 한 세트씩
+      cls = ' f-sets';
+      body = s.sets.map((list, k) => `<div class="f-set">${list.map((src, i) => `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${s.title} ${k + 1}세트 ${i + 1}" loading="lazy"></a>`).join('')}</div>`).join('');
     } else if (s.pair) {
       cls = ' f-pair';
       size = size || 'PC · Mobile';
       const v = (dev, label) => `<figure class="${dev}"><video src="${s.pair}-${dev}.mp4" poster="${s.pair}-${dev}.jpg" muted loop playsinline preload="metadata" aria-label="${s.title} ${label} 화면 녹화"></video><figcaption>${label}</figcaption></figure>`;
+      body = v('pc', 'PC') + v('mo', 'Mobile');
+    } else if (s.screens) {
+      // 홈페이지 전체 캡처: PC · Mobile 나란히, 각 칸 안에서 스크롤
+      cls = ' f-pair f-screens';
+      size = size || 'PC · Mobile';
+      const v = (dev, label) => `<figure class="${dev}"><div class="f-scroll" tabindex="0" aria-label="${s.title} ${label} 전체 화면, 스크롤해서 보기"><img src="${s.screens}-${dev}.webp" alt="${w.name} ${s.title} ${label} 화면" loading="lazy"></div><figcaption>${label}</figcaption></figure>`;
       body = v('pc', 'PC') + v('mo', 'Mobile');
     } else if (s.video) {
       body = `<video src="${s.video}" poster="${s.poster || ''}" muted loop playsinline preload="metadata" aria-label="${w.name} ${s.title} 스크롤 영상"></video>`;
@@ -297,8 +396,8 @@
     }
     return `
     <figure class="f-frame${s.narrow ? ' f-narrow' : ''}">
-      <figcaption class="f-label"><span>${frameIcon}${s.title}${s.link ? ` <a class="f-link" href="${s.link}" target="_blank" rel="noopener" aria-label="${s.title} 페이지 열기">↗</a>` : ''}</span><span class="f-size" data-fixed="${size ? 1 : ''}">${size}</span></figcaption>
-      <div class="f-body${cls}" style="--cols:${s.cols || 3}" ${s.tall ? 'tabindex="0" aria-label="상세페이지 전체, 스크롤해서 보기"' : ''}>${body}</div>
+      <figcaption class="f-label"><span>${frameIcon}${s.title}${s.link ? ` <a class="f-link" href="${s.link}" target="_blank" rel="noopener" aria-label="${s.title} 페이지 열기">↗</a>` : ''}</span><span class="f-size" data-fixed="${size || s.srcs || s.sets || s.tall ? 1 : ''}">${size}</span></figcaption>
+      <div class="f-body${cls}${s.row ? ' f-row' : ''}" style="--cols:${s.cols || 3}" ${s.tall ? 'tabindex="0" aria-label="상세페이지 전체, 스크롤해서 보기"' : ''}>${body}</div>
       ${s.desc ? `<p class="f-desc">${s.desc}</p>` : ''}
     </figure>`;
   };
@@ -336,7 +435,7 @@
         </div>
         ${w.url ? `<div class="i-group">
           <p class="i-title">Link</p>
-          <a class="i-link" href="${w.url}" target="_blank" rel="noopener">${w.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} ↗</a>
+          ${[w.url, ...(w.links || [])].map(u => `<a class="i-link" href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗</a>`).join('')}
         </div>` : ''}
       </aside>
     </section>
@@ -353,6 +452,15 @@
       <span class="frame-name">다음 프로젝트</span>
       <a class="next" href="./work.html?id=${next.id}"><span class="name">${next.name}</span><span class="arr">→</span></a>
     </section>`;
+
+  /* 카드뉴스 슬라이더: 자동 재생 없이, 부드럽게 */
+  if (window.Swiper) document.querySelectorAll('.f-slider').forEach(el => new Swiper(el.querySelector('.swiper'), {
+    slidesPerView: 2.2, spaceBetween: 6, speed: 700, grabCursor: true, watchOverflow: true,
+    navigation: { prevEl: el.querySelector('.prev'), nextEl: el.querySelector('.next') },
+    breakpoints: { 768: { slidesPerView: 3.3, spaceBetween: 8 } },
+    a11y: { prevSlideMessage: '이전 카드', nextSlideMessage: '다음 카드' },
+    on: { 'init progress': sw => sw.el.classList.toggle('is-end', sw.isEnd) },
+  }));
 
   /* 화면 크기 · 선택 박스 · 이미지 원본 크기 표시 */
   const vp = document.querySelector('.vp');

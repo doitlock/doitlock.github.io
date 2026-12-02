@@ -114,6 +114,7 @@ body { padding-bottom: var(--status-h); }
   padding: 16px 14px 16px 0; text-align: right;
   font-family: var(--mono); font-size: 11px; line-height: 24px; letter-spacing: 0; color: #b4b8b4;
   border-right: 1px solid var(--line); background: #fbfbfa; user-select: none; overflow: hidden; white-space: pre;
+  contain: size; /* 줄 번호 글자가 에디터 높이를 늘리지 않게: 높이는 경력 목록이 정한다 */
 }
 .editor .career-list { padding: 0 24px; }
 .editor .career-list .c-row:first-of-type { border-top: 0; }
@@ -186,6 +187,30 @@ body { padding-bottom: var(--status-h); }
 
 /* 상세페이지를 세로 줄로 잘라 한눈에 보기 (스크롤 없음) */
 .f-body.f-grid.f-strips { gap: 6px; align-items: start; }
+.f-body.f-sets { display: grid; gap: 12px; padding: 8px; background: var(--soft); }
+.f-set { display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: 6px; align-items: start; }
+.f-set a { display: block; }
+.f-set img { width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+@media (max-width: 900px) { .f-set { gap: 4px; } }
+/* 카드뉴스 슬라이더 */
+.f-body.f-slides { display: grid; gap: 28px; padding: 12px; background: var(--soft); }
+.f-slider { min-width: 0; }
+.f-slider .swiper { overflow: hidden; }
+/* 오른쪽 끝 그라데이션: 다음 카드가 이어지는 느낌, 마지막 카드에서는 사라짐 */
+.f-slider .swiper::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 14%; z-index: 2; pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--soft) 92%); transition: opacity .4s; }
+.f-slider .swiper.is-end::after { opacity: 0; }
+.f-slider .swiper-wrapper { transition-timing-function: cubic-bezier(.22, .61, .36, 1); }
+.f-slider .swiper-slide a { display: block; }
+.f-slider .swiper-slide img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+.f-ctrl { justify-content: flex-end; margin-top: 12px; }
+.f-ctrl.arrows button { width: 40px; height: 40px; color: var(--ink); }
+.f-ctrl.arrows button:hover { color: #fff; }
+.f-ctrl svg { width: 18px; height: 18px; fill: currentColor; }
+.f-ctrl .prev svg { transform: rotate(180deg); }
+.f-ctrl.swiper-navigation-disabled, .f-ctrl:has(.swiper-button-lock) { display: none; }
+/* 작은 이미지 한 줄 (링크 공유 이미지, 배너) */
+@media (max-width: 900px) { .f-body.f-grid.f-row { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 4px; padding: 4px; } }
 .f-strips a { pointer-events: none; }
 .f-strips img { border: 0; }
 @media (max-width: 900px) {
@@ -206,9 +231,15 @@ body { padding-bottom: var(--status-h); }
 .f-pair figure { margin: 0; }
 .f-pair .pc { flex: 1 1 0; min-width: 0; }
 .f-pair .mo { flex: 0 0 24%; }
-.f-pair video { display: block; width: 100%; height: auto; background: #111; border: 1px solid var(--line); }
+.f-pair video { display: block; width: 100%; height: auto; background: #f2f2f0; border: 1px solid #d9d9d6; }
 .f-pair .pc video { border-radius: 6px; }
 .f-pair .mo video { border-radius: 14px; }
+/* 홈페이지 전체 캡처: 칸 안에서 스크롤 */
+.f-screens .f-scroll { height: min(70vh, 640px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); background: #fff; }
+.f-screens .pc .f-scroll { border-radius: 6px; }
+.f-screens .mo .f-scroll { border-radius: 14px; }
+.f-screens img { display: block; width: 100%; height: auto; }
+.f-screens .f-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .f-pair figcaption { margin-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0; }
 .f-link { margin-left: 6px; color: var(--accent); font-weight: 700; }
 .f-link:hover { text-decoration: underline; }
