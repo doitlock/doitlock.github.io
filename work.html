@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Saira:wght@800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.1.14/swiper-bundle.min.css">
 <link rel="stylesheet" href="./style.css">
 <link rel="stylesheet" href="./ide.css">
@@ -93,6 +93,7 @@
         '전 페이지 반응형 웹 마크업 구축',
         '퍼블리싱 일정 산정 및 작업 범위(WBS) 관리',
         '공통 컴포넌트 및 어드민 페이지 퍼블리싱',
+        '웹 접근성 준수 (키보드 이동, 대체 텍스트, 명도 대비 확인)',
         '퍼블리싱 아키텍처 설계 및 UI 인터랙션 구현',
         '개발 환경 내 직접 코드 작업 및 백엔드·프론트엔드 개발자 협업',
       ],
@@ -146,6 +147,7 @@
       tasks: [
         '반응형 웹 마크업 및 공통 컴포넌트 구축',
         '화면 전환 및 스크롤 기반 UI 인터랙션 구현',
+        '웹 접근성 준수 (키보드 이동, 대체 텍스트, 명도 대비 확인)',
         'URL 파라미터 기반 JSON 데이터 바인딩으로 단일 직무 상세 템플릿 구현 (API 없이 유지보수 공수 절감)',
         '프로젝트 일정 변동 및 디자인·기획 수정 요청 대응',
       ],
@@ -228,6 +230,25 @@
       links: ['https://www.instagram.com/kmta.korea/'],
       shots: [
         { screens: '/assets/images/design/kmta/home', title: '홈페이지', desc: '아임웹으로 구축 · 레드·블루·차콜 컬러 시스템', link: 'https://kmta.ai.kr/' },
+        { title: '메인 디자인 과정', stages: [
+            { label: '처음 설계', src: '/assets/images/design/kmta/stage-wire.webp', desc: '화면설계서 와이어프레임' },
+            { label: '수정안', src: '/assets/images/design/kmta/stage-draft.webp', desc: '배너 정리, 어두움·밝음 리듬' },
+            { label: '최종', src: '/assets/images/design/kmta/stage-final.webp', desc: '실제 사진·영상 반영' },
+          ], desc: '와이어프레임에서 시작해 수정안을 거쳐 실제 화면으로 완성했습니다.' },
+        { title: '디자인 시스템', file: 'kmta.tokens.css', system: {
+            colors: [
+              ['Red', '#BC002D', '행동 · 신청 버튼'],
+              ['Blue', '#003DA6', '안내 · 교육 배너'],
+              ['Charcoal', '#111216', '글자 · 다크 섹션'],
+              ['Sand Gold', '#D8C58D', '영문 라벨 · 장식'],
+            ],
+            type: [
+              ['VIDEOS', 'saira', 'Saira 800 · 32 / 24', '영문 섹션 제목'],
+              ['한국 무에타이의 다음 도약', 'kr-b', 'Pretendard 800 · 40 / 24', '하위 페이지 제목'],
+              ['경기 · 인터뷰 영상', 'kr', 'Pretendard 600 · 20 / 16', '한글 부제'],
+            ],
+            rules: ['한 화면에 프라이머리 컬러는 하나', '글자 크기는 4의 배수, 최소 12px', '여백은 8의 배수'],
+          }, desc: '홈페이지·인스타·배너에 같은 컬러와 타이포 규칙을 적용했습니다.' },
         { srcs: n('/assets/images/design/kmta/share', 5), cols: 5, title: '링크 공유 이미지', desc: '메뉴별 링크 공유(OG) 이미지', row: true },
         { srcs: n('/assets/images/design/kmta/youth', 7), cols: 4, slider: true, title: 'SNS · 세계는 유소년을 어떻게 키울까', desc: '해외 유소년 대회 사례를 정리한 정보형 카드뉴스'},
         { srcs: n('/assets/images/design/kmta/world', 5), cols: 4, slider: true, title: 'SNS · 세계무대 유망주들', desc: '국가대표 유소년 선수단 응원 카드뉴스' },
@@ -353,7 +374,30 @@
   const arrowIcon = '<svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg>';
   const shot = s => {
     let body, cls = '', size = s.size || '';
-    if (s.flow) {
+    if (s.stages) {
+      cls = ' f-stages';
+      body = s.stages.map((st, i) => `<figure class="stage">
+          <p class="stage-h"><b>${String(i + 1).padStart(2, '0')}</b>${st.label}</p>
+          <div class="stage-img"><img src="${st.src}" alt="${w.name} 메인 ${st.label}" loading="lazy"></div>
+          <figcaption class="stage-d">${st.desc}</figcaption>
+        </figure>`).join('');
+    } else if (s.system) {
+      const d = s.system;
+      cls = ' f-system';
+      body = `<div class="editor ds">
+          <div class="editor-bar"><span>${s.file || 'tokens.css'}</span></div>
+          <div class="ds-body">
+            <div class="ds-g"><p class="ds-t">Color</p><ul class="ds-colors">${d.colors.map(([n, hex, role]) => `
+              <li><span class="ds-sw" style="background:${hex}"></span><b>${n}</b><code>${hex}</code><span>${role}</span></li>`).join('')}</ul></div>
+            <div class="ds-g"><p class="ds-t">Typography</p><ul class="ds-type">${d.type.map(([t, k, spec, role]) => `
+              <li><span class="ds-sample ds-${k}">${t}</span><code>${spec}</code><span>${role}</span></li>`).join('')}</ul></div>
+            <div class="ds-g"><p class="ds-t">Button</p><div class="ds-btns">
+              <span class="ds-btn is-red">대회 참가신청 →</span><span class="ds-btn is-blue">교육 안내 보기 →</span><span class="ds-btn is-line">네이버 지도</span>
+            </div></div>
+            <p class="ds-rules">${d.rules.map(r => `<span><i aria-hidden="true">// </i>${r}</span>`).join('')}</p>
+          </div>
+        </div>`;
+    } else if (s.flow) {
       // 작업 과정: 에디터 창 안의 줄처럼. 사람이 승인하는 단계는 브레이크포인트(●)로 표시
       cls = ' f-flow';
       size = size || `${s.flow.length} steps`;
@@ -406,7 +450,7 @@
     }
     return `
     <figure class="f-frame${s.narrow ? ' f-narrow' : ''}">
-      <figcaption class="f-label"><span>${frameIcon}${s.title}${s.link ? ` <a class="f-link" href="${s.link}" target="_blank" rel="noopener" aria-label="${s.title} 페이지 열기">↗</a>` : ''}</span><span class="f-size" data-fixed="${size || s.srcs || s.sets || s.tall ? 1 : ''}">${size}</span></figcaption>
+      <figcaption class="f-label"><span>${frameIcon}${s.title}${s.link ? ` <a class="f-link" href="${s.link}" target="_blank" rel="noopener" aria-label="${s.title} 페이지 열기">↗</a>` : ''}</span><span class="f-size" data-fixed="${size || s.srcs || s.sets || s.tall || s.stages || s.system ? 1 : ''}">${size}</span></figcaption>
       <div class="f-body${cls}${s.row ? ' f-row' : ''}" style="--cols:${s.cols || 3}" ${s.tall ? 'tabindex="0" aria-label="상세페이지 전체, 스크롤해서 보기"' : ''}>${body}</div>
       ${s.desc ? `<p class="f-desc">${s.desc}</p>` : ''}
     </figure>`;
