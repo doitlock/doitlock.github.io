@@ -149,7 +149,6 @@ body { padding-bottom: var(--status-h); }
 .term-body .out { color: #b9c0c6; font-family: var(--kr); font-size: 15px; letter-spacing: -0.03em; }
 
 .to-top { bottom: calc(var(--status-h) + clamp(16px, 3vw, 28px)); }
-.layout-grid { top: var(--head-h); bottom: var(--status-h); }
 
 @media (max-width: 900px) {
   .ide-tabs .who { padding: 0 12px; }
@@ -329,3 +328,34 @@ body { padding-bottom: var(--status-h); }
   .ds-saira { font-size: 24px; }
   .ds-kr-b { font-size: 18px; }
 }
+
+/* Dev Mode (피그마 개발 모드 오버레이) */
+.dev-btn svg { width: 14px; height: 14px; }
+.dm-layer { position: fixed; inset: 0; z-index: 40; pointer-events: none; display: none; }
+.dm-layer.is-show { display: block; }
+.dm-box { position: fixed; outline: 1.5px solid #f24822; background: rgba(242, 72, 34, .06); }
+.dm-size {
+  position: fixed; transform: translateX(-50%); padding: 2px 6px; border-radius: 3px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0; color: #fff; background: #f24822; white-space: nowrap;
+}
+.dm-gap { position: fixed; width: 0; border-left: 1px solid #f24822; }
+.dm-gap::before, .dm-gap::after { content: ""; position: absolute; left: -4px; width: 7px; height: 1px; background: #f24822; }
+.dm-gap::before { top: 0; }
+.dm-gap::after { bottom: 0; }
+.dm-gap span {
+  position: absolute; top: 50%; left: 6px; transform: translateY(-50%); padding: 1px 5px; border-radius: 3px;
+  font-family: var(--mono); font-size: 10px; font-weight: 600; color: #fff; background: #f24822;
+}
+.dm-panel {
+  position: fixed; left: 16px; bottom: calc(var(--status-h) + 16px); width: 300px;
+  border: 1px solid #2b2d31; border-radius: 6px; overflow: hidden; background: #1e1f22; box-shadow: 0 12px 32px rgba(0,0,0,.25);
+}
+.dm-panel-bar { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid #2b2d31; font-family: var(--mono); font-size: 11px; color: #8b8f96; }
+.dm-panel-bar b { color: #fff; font-weight: 600; }
+.dm-code { margin: 0; padding: 12px; font-family: var(--mono); font-size: 12px; line-height: 1.7; color: #ce9178; white-space: pre-wrap; word-break: break-all; }
+.dm-code i { font-style: normal; color: #d7ba7d; }
+.dm-code b { font-weight: 400; color: #9cdcfe; }
+.dm-tip { padding: 6px 12px; border-top: 1px solid #2b2d31; font-family: var(--mono); font-size: 10px; color: #6b6f76; }
+body.dev-mode .cursor-tag { display: none; }
+@media (hover: none), (max-width: 900px) { .toolbar .dev-btn, .toolbar .dev-sep { display: none; } }
+.dm-panel.is-right { left: auto; right: 16px; }

@@ -323,15 +323,6 @@ h1, h2, h3, h4 { color: var(--charcoal); }
 .toolbar .sw { cursor: copy; font-family: var(--title); }
 .toolbar .copied { margin-left: 4px; font-size: 12px; color: var(--accent); }
 
-/* 레이아웃 그리드 오버레이 (피그마 Layout grid) */
-.layout-grid {
-  position: fixed; inset: 0; z-index: 15; pointer-events: none;
-  display: none; grid-template-columns: repeat(12, 1fr); gap: 24px;
-  padding: 0 var(--gutter);
-}
-.layout-grid span { background: rgba(242, 98, 46, .07); border-left: 1px solid rgba(242, 98, 46, .18); border-right: 1px solid rgba(242, 98, 46, .18); }
-body.show-grid .layout-grid { display: grid; }
-
 /* 커서 라벨 (피그마 멀티플레이어 커서) */
 .cursor-tag {
   position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none;
@@ -414,9 +405,6 @@ body.show-grid .layout-grid { display: grid; }
   .career-list .c-row { grid-template-columns: 1fr; gap: 4px; }
   .career-list .c-row p:last-child { grid-column: 1; }
   .toolbar .sw span { display: none; }
-}
-@media (max-width: 560px) {
-  .toolbar .sw:nth-of-type(n+2) { display: none; }
 }
 
 /* ======================================================

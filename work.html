@@ -58,7 +58,6 @@
   <div class="grp"><span class="st-file">project.tsx</span><span class="hide-m">UTF-8</span><span class="st-pct">0%</span></div>
 </div>
 
-<div class="layout-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <div class="cursor-tag" aria-hidden="true">
   <svg viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#17804b" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
   <span>NEXT PROJECT</span>
@@ -366,7 +365,6 @@
     document.querySelector('.st-pct').textContent = `${max > 0 ? Math.round(scrollY / max * 100) : 0}%`;
   }, { passive: true });
 
-  const gridIcon = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1" width="12" height="12"/><path d="M5 1v12M9 1v12"/></svg>';
   const frameIcon = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 0v12M9 0v12M0 3h12M0 9h12"/></svg>';
 
   // 작업 화면: 한 장(src) · 여러 장 묶음(srcs) · 세로로 긴 이미지(tall, 프레임 안 스크롤)
@@ -473,7 +471,7 @@
       <div class="d-actions">
         ${w.url ? `<a class="btn" href="${w.url}" target="_blank" rel="noopener">${w.urlLabel || '사이트 바로가기'} <span>↗</span></a>` : ''}
         <div class="toolbar" role="toolbar" aria-label="캔버스 도구">
-          <button type="button" class="grid-btn" aria-pressed="false" title="12컬럼 레이아웃 그리드 보기">${gridIcon}그리드</button>
+          <button type="button" class="dev-btn" aria-pressed="false" title="Dev Mode: 요소의 크기·간격·CSS 값 보기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>Dev Mode</button>
         </div>
       </div>
     </section>
@@ -544,10 +542,6 @@
     new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => { v.controls = true; }) : v.pause(); }, { threshold: .35 }).observe(v);
   });
 
-  /* 레이아웃 그리드 토글 */
-  const gridBtn = document.querySelector('.grid-btn');
-  gridBtn.addEventListener('click', () => gridBtn.setAttribute('aria-pressed', document.body.classList.toggle('show-grid')));
-
   /* 다음 프로젝트 커서 라벨 */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tag = document.querySelector('.cursor-tag');
@@ -577,5 +571,6 @@
     document.querySelector('.ide-tabs .who').focus({ preventScroll: true });
   });
 </script>
+<script src="./devmode.js" defer></script>
 </body>
 </html>
