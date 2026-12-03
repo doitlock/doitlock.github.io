@@ -256,6 +256,15 @@
       ],
       tech: ['Figma', 'Photoshop', 'Imweb', 'Higgsfield', 'Claude Code'],
       url: 'https://mediadaily.news/',
+      result: {
+        since: 'Claude Code 도입 전후',
+        rows: [
+          ['카드뉴스 제작 시간', '40~50분 → 15분', '1건당 평균, 업로드 포함'],
+          ['월 발행량', '12건 → 43건', '도입 전후 비교 · 약 3.5배'],
+          ['검색 유입', '약 2.2배', '사이트 방문 기준'],
+        ],
+        note: '제작 자동화로 발행량을 늘리고 주기를 일정하게 유지하면서 채널 성과를 끌어올렸습니다.',
+      },
       links: ['https://www.instagram.com/mediadaily2026/'],
       shots: [
         { screens: '/assets/images/design/mediadaily/home', title: '홈페이지', desc: '아임웹으로 제작한 뉴스 사이트 · UI 유지보수', link: 'https://mediadaily.news/' },
@@ -266,6 +275,15 @@
         { srcs: n('/assets/images/design/mediadaily/illust', 5), cols: 5, slider: true, title: 'SNS · 일러스트형', desc: '라인 일러스트·그래프 중심 구성으로 수치 위주 기사의 흐름을 쉽게 시각화', row: true },
         { srcs: n('/assets/images/design/mediadaily/photo', 6), cols: 3, slider: true, title: 'SNS · 포토형', desc: '대형 사진 중심, 텍스트 최소화로 시장 분위기를 우선 전달', row: true },
         { srcs: n('/assets/images/design/mediadaily/climate', 6), cols: 3, slider: true, title: 'SNS · 다크 포토형', desc: '다크 톤과 고대비 타이포로 기후·보험 이슈의 긴장감 표현', row: true },
+        { title: 'AI 카드뉴스 제작 워크플로우', file: 'cardnews.workflow.ts', flow: [
+            { title: '원문 전달', items: ['뉴스 원문과 카테고리 전달', '뷰티, 경제, 보험, 문화연예, 국제 등'] },
+            { ai: true, title: '텍스트 정리', items: ['카드 문구 및 출처(SOURCES) 정리', '웹 SEO(제목·키워드·대체 텍스트), 인스타 캡션·태그 생성'] },
+            { title: '문구 승인', items: ['초안 검토 후 승인 또는 수정 반영'] },
+            { ai: true, title: '카드 제작', items: ['실사 우선 확보, 부족한 컷만 AI 생성', '본문·엔딩 카드 PNG 생성'] },
+            { title: '결과물 일괄 승인', items: ['카드 세트, 채널별 문구, 예약·게시 시각 최종 확인'] },
+            { ai: true, title: '발행 · 검수 · 보고', items: ['아임웹 게시 및 페이지 노출 확인', '인스타(4:5) 업로드 및 피드 순서·캡션 검수', '게시 URL·시각 보고 및 임시 파일 정리'] },
+          ], summary: '제가 개입하는 영역은 <b>원문 전달, 문구 승인, 최종 승인</b> 세 지점뿐입니다. 이후 공정은 Claude Code가 이어가도록 했으며, 오류 발생 시 중단 지점과 진행 상태를 보고합니다. 그 결과 원문부터 업로드까지 1건당 <b>평균 15분</b>에 마칩니다. (도입 전 40~50분)',
+          desc: '반복되는 카드뉴스 발행 공정을 Claude Code로 자동화하고, 판단이 필요한 지점에만 사람의 승인 단계를 두었습니다.' },
         { srcs: n('/assets/images/design/mediadaily/ai', 8), cols: 4, title: 'AI 연출컷 · 세로형', desc: '사진이 없는 기사용으로 만든 AI 이미지 · 카드뉴스 배경으로 사용' },
       ],
       tasks: [
@@ -335,7 +353,22 @@
   const arrowIcon = '<svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg>';
   const shot = s => {
     let body, cls = '', size = s.size || '';
-    if (s.slider) {
+    if (s.flow) {
+      // 작업 과정: 에디터 창 안의 줄처럼. 사람이 승인하는 단계는 브레이크포인트(●)로 표시
+      cls = ' f-flow';
+      size = size || `${s.flow.length} steps`;
+      body = `<div class="editor flow-ed">
+        <div class="editor-bar"><span>${s.file || 'workflow.ts'}</span></div>
+        <ol class="flow">${s.flow.map((st, i) => `
+          <li class="flow-row ${st.ai ? 'is-ai' : 'is-me'}">
+            <span class="flow-ln" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+            <span class="flow-who">${st.ai ? 'Claude Code' : '내가'}</span>
+            <b class="flow-title">${st.title}</b>
+            <ul class="flow-items">${st.items.map(t => `<li>${t}</li>`).join('')}</ul>
+          </li>`).join('')}</ol>
+        ${s.summary ? `<p class="flow-sum"><span aria-hidden="true">// </span>${s.summary}</p>` : ''}
+      </div>`;
+    } else if (s.slider) {
       // 카드뉴스: 나열하지 않고 슬라이드로 (자동 재생 없음)
       cls = ' f-slides';
       body = (s.sets || [s.srcs]).map((list, k) => `
@@ -406,6 +439,11 @@
       <aside class="inspect" aria-label="프로젝트 정보">
         <p class="i-tab"><b>Properties</b></p>
         <dl>${w.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+        ${w.result ? `<div class="i-group i-result">
+          <p class="i-title">Result${w.result.since ? `<span>${w.result.since}</span>` : ''}</p>
+          <dl>${w.result.rows.map(([k, v, d]) => `<div><dt>${k}</dt><dd>${v}${d ? `<small>${d}</small>` : ''}</dd></div>`).join('')}</dl>
+          ${w.result.note ? `<p class="i-note">${w.result.note}</p>` : ''}
+        </div>` : ''}
         <div class="i-group">
           <p class="i-title">Tech</p>
           <p class="i-chips">${w.tech.map(t => `<span>${t}</span>`).join('')}</p>

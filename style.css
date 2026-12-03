@@ -461,6 +461,12 @@ body.show-grid .layout-grid { display: grid; }
 .inspect dt { font-size: 11px; color: var(--muted); }
 .i-group { padding: 12px 14px; border-top: 1px solid var(--line); }
 .i-title { font-size: 11px; font-weight: 700; margin-bottom: 8px; }
+.i-title span { margin-left: 6px; font-weight: 400; color: var(--muted); }
+.i-result dl { padding: 0; }
+.i-result dl > div { padding: 8px 0; }
+.i-result dd { font-family: var(--title); font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--accent); }
+.i-result dd small { display: block; margin-top: 2px; font-family: var(--kr); font-size: 11px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.i-note { margin-top: 6px; font-size: 11px; line-height: 1.5; color: var(--muted); }
 .i-chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .i-chips span { padding: 2px 7px; background: var(--soft); border-radius: 3px; font-family: var(--title); font-size: 11px; font-weight: 600; letter-spacing: 0; }
 .i-link { color: var(--accent); font-weight: 600; word-break: break-all; }
