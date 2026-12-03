@@ -173,7 +173,7 @@ body { padding-bottom: var(--status-h); }
 
 /* 상세페이지: 디자인 작업물 보여주기 */
 .f-body.f-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 8px; padding: 8px; background: var(--soft); }
-.f-grid a { display: block; }
+.f-grid .f-cell { display: block; }
 .f-grid img { width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
 .f-body.f-tall { height: min(78vh, 820px); overflow-y: auto; overscroll-behavior: contain; background: #111; }
 .f-tall img { display: block; width: 100%; height: auto; }
@@ -188,7 +188,7 @@ body { padding-bottom: var(--status-h); }
 .f-body.f-grid.f-strips { gap: 6px; align-items: start; }
 .f-body.f-sets { display: grid; gap: 12px; padding: 8px; background: var(--soft); }
 .f-set { display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: 6px; align-items: start; }
-.f-set a { display: block; }
+.f-set .f-cell { display: block; }
 .f-set img { width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
 @media (max-width: 900px) { .f-set { gap: 4px; } }
 /* 작업 과정: 에디터 창 (사람 승인 단계 = 브레이크포인트) */
@@ -232,7 +232,6 @@ body { padding-bottom: var(--status-h); }
   background: linear-gradient(to right, transparent, var(--soft) 92%); transition: opacity .4s; }
 .f-slider .swiper.is-end::after { opacity: 0; }
 .f-slider .swiper-wrapper { transition-timing-function: cubic-bezier(.22, .61, .36, 1); }
-.f-slider .swiper-slide a { display: block; }
 .f-slider .swiper-slide img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
 .f-ctrl { justify-content: flex-end; margin-top: 12px; }
 .f-ctrl.arrows button { width: 40px; height: 40px; color: var(--ink); }
@@ -242,7 +241,6 @@ body { padding-bottom: var(--status-h); }
 .f-ctrl.swiper-navigation-disabled, .f-ctrl:has(.swiper-button-lock) { display: none; }
 /* 작은 이미지 한 줄 (링크 공유 이미지, 배너) */
 @media (max-width: 900px) { .f-body.f-grid.f-row { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 4px; padding: 4px; } }
-.f-strips a { pointer-events: none; }
 .f-strips img { border: 0; }
 @media (max-width: 900px) {
   .f-body.f-grid.f-strips { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; padding: 4px; }

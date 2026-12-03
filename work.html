@@ -200,7 +200,7 @@
         { srcs: n('/assets/images/design/ultranano/package', 2), cols: 2, title: '패키지', desc: '단상자 · 용기 칼선 디자인 · 주황(PANTONE 165 C)과 블랙' },
         { srcs: n('/assets/images/design/ultranano/ai-w', 4), cols: 2, title: 'AI 연출컷 · 가로형', desc: '홈페이지·배너용 제품 연출컷 · 운동 장면과 스튜디오 컷의 톤을 맞췄습니다' },
         { srcs: n('/assets/images/design/ultranano/ai-s', 6), cols: 3, title: 'AI 연출컷 · 정사각형', desc: 'SNS용 라이프스타일 연출컷 · 운동, 일상 속 사용 장면' },
-        { srcs: n('/assets/images/design/ultranano/ai-t', 8), cols: 4, title: 'AI 연출컷 · 세로형', desc: '상세페이지·SNS용 세로 연출컷' },
+        { srcs: n('/assets/images/design/ultranano/ai-t', 4), cols: 4, title: 'AI 연출컷 · 세로형', desc: '상세페이지·SNS용 세로 연출컷' },
       ],
       tasks: [
         '상세페이지 기획·디자인(GIF 포함) 및 제품 썸네일 제작',
@@ -415,16 +415,16 @@
       cls = ' f-slides';
       body = (s.sets || [s.srcs]).map((list, k) => `
         <div class="f-slider">
-          <div class="swiper"><div class="swiper-wrapper">${list.map((src, i) => `<div class="swiper-slide"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${s.title}${s.sets ? ` ${k + 1}세트` : ''} ${i + 1}" loading="lazy"></a></div>`).join('')}</div></div>
+          <div class="swiper"><div class="swiper-wrapper">${list.map((src, i) => `<div class="swiper-slide"><img src="${src}" alt="${s.title}${s.sets ? ` ${k + 1}세트` : ''} ${i + 1}" loading="lazy"></div>`).join('')}</div></div>
           <div class="f-ctrl arrows"><button type="button" class="prev" aria-label="이전 카드">${arrowIcon}</button><button type="button" class="next" aria-label="다음 카드">${arrowIcon}</button></div>
         </div>`).join('');
     } else if (s.srcs) {
       cls = ' f-grid' + (s.strips ? ' f-strips' : '');
-      body = s.srcs.map((src, i) => `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${s.title} ${i + 1}" loading="lazy"></a>`).join('');
+      body = s.srcs.map((src, i) => `<span class="f-cell"><img src="${src}" alt="${s.title} ${i + 1}" loading="lazy"></span>`).join('');
     } else if (s.sets) {
       // 여러 세트: 한 줄에 한 세트씩
       cls = ' f-sets';
-      body = s.sets.map((list, k) => `<div class="f-set">${list.map((src, i) => `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${s.title} ${k + 1}세트 ${i + 1}" loading="lazy"></a>`).join('')}</div>`).join('');
+      body = s.sets.map((list, k) => `<div class="f-set">${list.map((src, i) => `<span class="f-cell"><img src="${src}" alt="${s.title} ${k + 1}세트 ${i + 1}" loading="lazy"></span>`).join('')}</div>`).join('');
     } else if (s.pair) {
       cls = ' f-pair';
       size = size || 'PC · Mobile';
