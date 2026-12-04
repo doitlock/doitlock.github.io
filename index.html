@@ -178,6 +178,12 @@
 
   <!-- PROFILE -->
   <section class="sec band" id="profile" data-file="profile.md">
+    <svg class="ps-curve is-pc" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <path pathLength="1000" d="M-120 380C148 210 245 1154 656 777C716 717 780 660 840 600C863.834 576.248 880.083 545.958 886.69 512.966C893.297 479.973 889.965 445.761 877.116 414.664C864.266 383.566 842.477 356.981 814.508 338.275C786.539 319.569 753.648 309.584 720 309.584C686.352 309.584 653.461 319.569 625.492 338.275C597.523 356.981 575.734 383.566 562.884 414.664C550.035 445.761 546.703 479.973 553.31 512.966C559.917 545.958 576.166 576.248 600 600C680 680 860 900 1100 900C1340 900 1440 820 1560 760"/>
+    </svg>
+    <svg class="ps-curve is-mo" viewBox="0 0 400 1660" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <path pathLength="1000" d="M-80 90 C120 50 390 120 380 290 C375 375 328 450 264 514 A105 105 0 1 1 264 366 C328 430 380 620 260 760 C140 900 77 1160 141 1224 A105 105 0 1 0 141 1076 C77 1140 40 1380 200 1480 C300 1540 380 1600 480 1640"/>
+    </svg>
     <div class="sec-head">
       <div>
         <span class="comment">소개</span>
@@ -483,6 +489,12 @@
         scrollTrigger: { trigger: c, start: 'top 100%', end: 'top 65%', scrub: .6 },
       }));
     }
+
+    // 프로필 배경: 굵은 곡선이 스크롤에 맞춰 그려짐
+    gsap.fromTo('.ps-curve path', { strokeDashoffset: 1000 }, {
+      strokeDashoffset: 0, ease: 'none',
+      scrollTrigger: { trigger: '#profile', start: 'top 80%', end: 'bottom bottom', scrub: .6 },
+    });
 
     // 프로필 사진: 아래에서 위로 마스크가 열림
     gsap.fromTo('.ps-photo .frame', { clipPath: 'inset(100% 0% 0% 0%)' }, {
