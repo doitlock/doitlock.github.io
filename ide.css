@@ -101,6 +101,55 @@ body { padding-bottom: var(--status-h); }
 .p-card .s-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .work .more { margin-top: clamp(80px, 9vw, 120px); }
 
+/* 개인 작업 : 탐색기 폴더처럼 작게 */
+.side { margin: clamp(56px, 7vw, 88px) var(--gutter) 0; }
+.side-head { display: flex; align-items: baseline; gap: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line-strong); }
+.side-head h2, .side-head b { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 13px; font-weight: 800; letter-spacing: 0; }
+.side-head svg { width: 15px; height: 15px; color: var(--muted); }
+/* 메인: 개인 작업 페이지로 가는 한 줄 */
+.side-link { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong); transition: color .2s; }
+.side-link .side-head { padding: 0; border: 0; }
+.side-go { flex: none; font-size: 13px; color: var(--muted); transition: color .2s; }
+.side-go i { display: inline-block; margin-left: 4px; font-style: normal; transition: transform .2s; }
+.side-link:hover, .side-link:focus-visible, .side-link:hover .side-go, .side-link:focus-visible .side-go { color: var(--accent); }
+.side-link:hover .side-go i, .side-link:focus-visible .side-go i { transform: translateX(3px); }
+/* 개인 작업 페이지 */
+.side-canvas .back { display: table; }
+.side-canvas .d-title { margin-top: 24px; }
+.side-page { padding: clamp(48px, 6vw, 80px) var(--gutter) clamp(80px, 9vw, 120px); }
+.side-head .comment { margin: 0; font-size: 12px; }
+@media (min-width: 901px) and (max-width: 1100px) { .s-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.s-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(24px, 3vw, 40px); margin-top: 32px; }
+.s-tabs { display: flex; flex-wrap: wrap; margin-top: 24px; border-bottom: 1px solid var(--line); }
+.s-tabs button { padding: 10px 16px; border: 0; border-top: 2px solid transparent; background: none; font-size: 13px; color: var(--muted); cursor: pointer; transition: color .2s; }
+.s-tabs button:hover { color: var(--charcoal); }
+.s-tabs button[aria-pressed="true"] { border-top-color: var(--accent); background: #f6f6f4; color: var(--charcoal); font-weight: 700; }
+.s-card { display: block; }
+.s-card[hidden] { display: none; }
+.s-card.is-soon h3 { color: var(--muted); }
+.s-empty { margin-top: 32px; padding: 48px 0; border: 1px dashed var(--line); text-align: center; font-size: 14px; color: var(--muted); }
+.s-thumb { font-family: var(--mono); letter-spacing: 0; }
+.s-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.s-thumb.is-fit { padding: 16px; background-color: #f6f6f4; background-image: radial-gradient(rgba(17,17,17,.1) 1px, transparent 1px); background-size: 16px 16px; }
+.s-thumb.is-fit img { object-fit: contain; filter: drop-shadow(0 4px 12px rgba(17,17,17,.12)); }
+.s-card:hover .p-thumb::after, .s-card:focus-visible .p-thumb::after { opacity: 1; }
+.s-card h3 { display: flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 17px; font-weight: 700; line-height: 1.35; transition: color .2s; }
+.s-card h3 i { font-style: normal; font-size: 14px; color: var(--muted); transition: transform .2s, color .2s; }
+.s-card:hover h3, .s-card:focus-visible h3, .s-card:hover h3 i, .s-card:focus-visible h3 i { color: var(--accent); }
+.s-card:hover h3 i, .s-card:focus-visible h3 i { transform: translate(2px, -2px); }
+.s-what { margin-top: 4px; font-size: 14px; color: var(--muted); }
+.s-how { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.s-how dt { flex: none; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0; color: var(--muted); }
+.s-how dd { display: flex; flex-wrap: wrap; gap: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 900px) {
+  .side-head { flex-direction: column; gap: 4px; }
+  .side-link { align-items: flex-end; }
+  .s-grid { grid-template-columns: 1fr; gap: 40px; }
+  .s-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .s-tabs button { flex: none; padding: 10px 12px; }
+}
+
 /* Career : 에디터 창 */
 .editor { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
 .editor-bar { display: flex; height: 36px; background: #f6f6f4; border-bottom: 1px solid var(--line); }
